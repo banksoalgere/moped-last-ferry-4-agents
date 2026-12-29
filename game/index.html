@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7e9">
+  <title>The Last Ferry · Moped</title>
+  <link rel="icon" href="./brand/mark.svg">
+  <link rel="preload" href="./brand/italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./brand/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-phase="title">
+  <svg width="0" height="0" class="icons" aria-hidden="true"><defs>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m-6 0 6-6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.7q-2.5 1.4-2.5 3.1" stroke-width="2.8"/><circle cx="12" cy="19.3" r="1.5" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m-14 0L19 5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.5 7"/></symbol>
+    <symbol id="mapicon" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15m8-12v15"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" stroke-width="3.6"/></symbol>
+    <symbol id="gas" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6M6 19l6-6 6 6" stroke-width="3"/></symbol>
+    <symbol id="brake" viewBox="0 0 24 24"><path d="m6 11 6 6 6-6M6 5h12" stroke-width="3"/></symbol>
+    <symbol id="drift" viewBox="0 0 24 24"><path d="M3 21c-1-3 6-2 6-6 0-3-6-3-6-6 0-2 3-3 4-4m6 16c-1-3 6-2 6-6 0-3-6-3-6-6 0-2 3-3 4-4"/></symbol>
+  </defs></svg>
+  <canvas id="view" aria-label="The Last Ferry, a 3D scooter game in Porto Sole"></canvas>
+  <section id="cover">
+    <img class="wordmark" src="./brand/moped.svg" alt="Moped">
+    <div class="bill">
+      <h1>The Last <em>Ferry</em></h1>
+      <p>Steal the loot. Catch the ferry.</p>
+      <button id="play" class="primary" disabled>Start</button>
+    </div>
+    <div class="hook"><span aria-hidden="true"><img src="./brand/mark.svg"><img src="./brand/mark.svg"><img src="./brand/mark.svg"></span>Every retry adds a rider to your crew.</div>
+  </section>
+  <nav id="toolbar" aria-label="Options">
+    <button class="round ride" id="retry" title="Rewind and add a rider (R)" aria-label="Rewind and add a rider"><svg><use href="#back"/></svg></button>
+    <button class="round" id="audio" aria-label="Mute sound" title="Sound (F)" aria-pressed="true"><svg><use href="#volume"/></svg></button>
+    <button class="round" id="help" aria-label="How to play" title="How to play (H)"><svg><use href="#info"/></svg></button>
+    <button class="round ride" id="pauseBtn" aria-label="Pause" title="Pause (P)"><svg><use href="#pause"/></svg></button>
+  </nav>
+
+  <section id="hud" class="ride" aria-label="Ride status">
+    <div id="mission">
+      <div class="status"><img src="./brand/mark.svg" alt=""><div><small id="district"></small><b id="task"></b></div><strong id="timer"></strong></div>
+      <div id="stats"><span id="score"></span><span id="crew"></span></div>
+      <div id="pressure" hidden><div><b id="police"></b><span id="heat"></span></div><i><u id="meter"></u></i></div>
+    </div>
+    <div id="way"><span id="pointer"></span><span id="target"></span></div>
+    <button id="mini" aria-label="Open town map (M)"><canvas id="minimap"></canvas><span><svg><use href="#mapicon"/></svg> Map <kbd>M</kbd></span></button>
+    <div id="dash"><b id="speed">0</b> <small>km/h</small><i><u id="turbo"></u></i></div>
+    <div id="message" role="status"></div>
+    <div id="prompt"></div>
+    <div id="hint"><kbd>WASD</kbd> Ride &nbsp; <kbd>E</kbd> Steal &nbsp; <kbd>Space</kbd> Drift &nbsp; <kbd>R</kbd> Rewind</div>
+    <div id="touch">
+      <div class="steering"><button data-pad="left" aria-label="Left"><svg><use href="#left"/></svg></button><button data-pad="right" aria-label="Right"><svg style="transform:rotate(180deg)"><use href="#left"/></svg></button></div>
+      <div class="pedals"><button data-pad="brake" aria-label="Brake and reverse"><svg><use href="#brake"/></svg></button><button data-pad="throttle" aria-label="Accelerate"><svg><use href="#gas"/></svg></button></div>
+      <button data-pad="drift" aria-label="Drift"><svg><use href="#drift"/></svg></button>
+      <button data-pad="action" id="action">Steal</button>
+    </div>
+  </section>
+  <dialog id="menu">
+    <button id="closeBtn" class="round" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <section id="guide">
+      <small class="rubric">Moped &nbsp; / &nbsp; The Last Ferry</small>
+      <h2 id="menuTitle">How to play</h2>
+      <p id="records"></p>
+      <div class="instructions">
+        <p>Ride anywhere. Follow a gold diamond and <strong>press E or tap Steal</strong> in the ring. Open the map to pick a job, find a jump or start the Lemon Run.</p>
+        <p><strong>Loot starts the clock.</strong> Stack more jobs for cash and time. Lose police in green hideouts or hit a turquoise lightning bolt for a boost. Cross the pier on green and ride onto the ferry.</p>
+        <p><strong>Rewind to recruit yourself.</strong> Past rides loop as allies, lure police away and unlock the pier. Your best getaway and six latest riders save locally.</p>
+      </div>
+      <div class="keys">
+        <span><kbd>WASD</kbd> / <kbd>← ↑ ↓ →</kbd> Ride</span>
+        <span><kbd>Space</kbd> Drift, release to boost</span>
+        <span><kbd>E</kbd> Take job</span><span><kbd>R</kbd> Rewind</span>
+        <span><kbd>M</kbd> Map</span><span><kbd>P</kbd> Pause</span>
+      </div>
+      <p class="touch-help">Steer on the left. Accelerate or brake on the right. Hold the skid button in a turn, then release for a boost. Tap the circular arrow to rewind.</p>
+      <div id="settings"><button id="toggleCrew"></button><button id="clearCrew">Clear crew</button><button id="recover">Recover bike</button></div>
+      <div class="choices"><button class="primary" id="resume">Resume</button><button id="showMap">Town map</button></div>
+    </section>
+    <section id="atlas" hidden>
+      <small class="rubric">Porto Sole &nbsp; / &nbsp; Italia</small>
+      <h2>Town map</h2>
+      <div id="chart"><canvas id="map" aria-label="Town roads, activities, riders and ferry"></canvas>
+        <div class="index"><div id="places"></div><div id="selection"></div><button id="route" class="primary">Set route</button></div>
+      </div>
+    </section>
+  </dialog>
+  <section id="finish" hidden>
+    <div>
+      <small class="rubric" id="kicker"></small>
+      <h2 id="ending"></h2>
+      <p id="receipt"></p><p id="next"></p>
+      <button id="again" class="primary">Ride again</button>
+    </div>
+  </section>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
